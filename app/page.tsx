@@ -48,19 +48,19 @@ function WeddingContent() {
 
     setTimeout(() => {
       setIntroStage("names");
-    }, 3400);
+    }, 6500);
   };
 
   useEffect(() => {
     if (introStage === "names") {
-      const timer = setTimeout(() => setIntroStage("save-the-date"), 3000);
+      const timer = setTimeout(() => setIntroStage("save-the-date"), 3200);
       return () => clearTimeout(timer);
     }
     if (introStage === "save-the-date") {
       const timer = setTimeout(() => {
         setIntroStage("main");
         setIsOpen(true);
-      }, 3200);
+      }, 3400);
       return () => clearTimeout(timer);
     }
   }, [introStage]);
@@ -100,12 +100,12 @@ function WeddingContent() {
           <motion.div
             key="intro-envelope"
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.9 }}
+            transition={{ duration: 1.1 }}
             onClick={handleStartEnvelope}
             style={{ perspective: 1200 }}
             className="fixed inset-0 z-[80] flex cursor-pointer items-center justify-center overflow-hidden bg-[#F5EFE2]"
           >
-            {/* 4-Flap Slow Opening Envelope */}
+            {/* 4-Flap 4.0s-4.5s Slow Opening Envelope */}
             <div className="relative flex h-72 w-80 items-center justify-center rounded-xl border border-[#DFD2BC] bg-[#FAF6EC] shadow-2xl sm:h-80 sm:w-96">
               {/* Inner Invitation Card */}
               <motion.div
@@ -114,7 +114,7 @@ function WeddingContent() {
                     ? { scale: 1.03, opacity: 1 }
                     : { scale: 0.96, opacity: 0.95 }
                 }
-                transition={{ duration: 2.0, ease: "easeOut" }}
+                transition={{ duration: 4.2, ease: "easeOut" }}
                 className="absolute inset-4 flex flex-col items-center justify-center rounded-lg border border-amber-300/70 bg-white p-5 text-center shadow-sm"
               >
                 <p className="text-[10px] uppercase tracking-[0.28em] text-[#9A8468]">
@@ -136,7 +136,7 @@ function WeddingContent() {
                     ? { rotateY: -175, opacity: 0 }
                     : { rotateY: 0, opacity: 1 }
                 }
-                transition={{ duration: 1.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 4.0, delay: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
                 style={{
                   transformOrigin: "left",
                   clipPath: "polygon(0 0, 52% 50%, 0 100%)",
@@ -151,7 +151,7 @@ function WeddingContent() {
                     ? { rotateY: 175, opacity: 0 }
                     : { rotateY: 0, opacity: 1 }
                 }
-                transition={{ duration: 1.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 4.0, delay: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
                 style={{
                   transformOrigin: "right",
                   clipPath: "polygon(100% 0, 48% 50%, 100% 100%)",
@@ -166,7 +166,7 @@ function WeddingContent() {
                     ? { rotateX: -175, opacity: 0 }
                     : { rotateX: 0, opacity: 1 }
                 }
-                transition={{ duration: 1.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 4.3, delay: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
                 style={{
                   transformOrigin: "bottom",
                   clipPath: "polygon(0 100%, 50% 48%, 100% 100%)",
@@ -181,7 +181,7 @@ function WeddingContent() {
                     ? { rotateX: 175, opacity: 0 }
                     : { rotateX: 0, opacity: 1 }
                 }
-                transition={{ duration: 2.0, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 4.5, delay: 0.85, ease: [0.25, 0.1, 0.25, 1] }}
                 style={{
                   transformOrigin: "top",
                   clipPath: "polygon(0 0, 100% 0, 50% 54%)",
@@ -198,8 +198,8 @@ function WeddingContent() {
                 }
                 transition={
                   isEnvelopeOpening
-                    ? { duration: 0.8, ease: "easeOut" }
-                    : { duration: 2.4, repeat: Infinity, ease: "easeInOut" }
+                    ? { duration: 1.5, ease: "easeOut" }
+                    : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
                 }
                 className="relative z-30 flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#E6C77A] bg-gradient-to-br from-[#D4AF37] via-[#C59B27] to-[#9E7816] text-white shadow-lg"
               >
@@ -217,7 +217,7 @@ function WeddingContent() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.85, ease: "easeOut" }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
             className="fixed inset-0 z-[80] flex flex-col justify-center bg-[#FAF7EE] px-8"
           >
             <div className="mx-auto w-full max-w-md">
@@ -243,7 +243,7 @@ function WeddingContent() {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.85, ease: "easeOut" }}
+            transition={{ duration: 0.9, ease: "easeOut" }}
             className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-[#FAF7EE] px-6 text-center"
           >
             <p className="mb-4 text-xs uppercase tracking-[0.32em] text-[#8C7A6B]">
