@@ -21,12 +21,12 @@ import {
 } from "@/components/LanguageContext";
 
 type IntroStage = "envelope" | "names" | "save-the-date" | "main";
-type ThemeType = "royal-gold" | "rose-quartz" | "emerald-sage";
+type ThemeType = "royal-gold" | "blush-floral" | "emerald-classic";
 
 const THEMES: { id: ThemeType; label: string; color: string }[] = [
-  { id: "royal-gold", label: "Royal Gold", color: "#C59B27" },
-  { id: "rose-quartz", label: "Rose Quartz", color: "#C76D7E" },
-  { id: "emerald-sage", label: "Emerald Sage", color: "#3B7A57" },
+  { id: "royal-gold", label: "Royal Gold", color: "#c5a059" },
+  { id: "blush-floral", label: "Blush Floral", color: "#b86677" },
+  { id: "emerald-classic", label: "Emerald Classic", color: "#496a50" },
 ];
 
 function WeddingContent() {
@@ -95,8 +95,8 @@ function WeddingContent() {
           <LanguageToggleButton />
 
           {/* Floating 3-Theme Switcher Pill */}
-          <div className="fixed top-4 left-4 z-50 flex items-center gap-2 rounded-full border border-stone-200/80 bg-white/85 px-3 py-1.5 shadow-md backdrop-blur-md">
-            <Palette className="h-3.5 w-3.5 text-stone-500" />
+          <div className="fixed top-4 left-4 z-50 flex items-center gap-2 rounded-full border border-[var(--theme-border)] bg-[var(--theme-surface)]/90 px-3 py-1.5 shadow-md backdrop-blur-md">
+            <Palette className="h-3.5 w-3.5 text-[var(--theme-muted)]" />
             {THEMES.map((item) => (
               <button
                 key={item.id}
@@ -107,7 +107,7 @@ function WeddingContent() {
                 style={{ backgroundColor: item.color }}
                 className={`h-5 w-5 rounded-full transition-transform duration-200 ${
                   theme === item.id
-                    ? "scale-115 ring-2 ring-stone-700 ring-offset-2"
+                    ? "scale-115 ring-2 ring-[var(--theme-ink)] ring-offset-2"
                     : "opacity-75 hover:scale-105 hover:opacity-100"
                 }`}
               />
@@ -313,19 +313,19 @@ function WeddingContent() {
                 <LoveNote />
                 <ContactUs />
 
-                <footer className="border-t border-stone-200/60 bg-[var(--theme-soft)] py-12 text-center">
-                  <p className="font-serif text-sm italic tracking-widest text-stone-500">
+                <footer className="border-t border-[var(--theme-border)]/60 bg-[var(--theme-soft)] py-12 text-center">
+                  <p className="font-serif text-sm italic tracking-widest text-[var(--theme-muted)]">
                     Design By{" "}
-                    <span className="font-semibold not-italic text-stone-800">
+                    <span className="font-semibold not-italic text-[var(--theme-ink)]">
                       Surprise Handmade
                     </span>
                   </p>
                   <div className="mt-2.5">
                     <a
                       href="tel:09970360380"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500 transition-colors duration-200 hover:text-amber-800"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--theme-muted)] transition-colors duration-200 hover:text-[var(--theme-accent-strong)]"
                     >
-                      <Phone className="h-3.5 w-3.5 text-amber-700/80" />
+                      <Phone className="h-3.5 w-3.5 text-[var(--theme-accent)]" />
                       <span>09-970360380</span>
                     </a>
                   </div>
