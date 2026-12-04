@@ -114,8 +114,6 @@ function WeddingContent() {
           >
             {useVideoEnvelope ? (
               <>
-               {useVideoEnvelope ? (
-              <>
                 <img
                   key={isEnvelopeOpening ? "opening" : "idle"}
                   src="/envelope-open.webp"
