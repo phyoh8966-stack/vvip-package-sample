@@ -28,7 +28,7 @@ function WeddingContent() {
   const [isEnvelopeOpening, setIsEnvelopeOpening] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
-  const useVideoEnvelope = false;
+  const useVideoEnvelope = true;
 
   const startBackgroundMusic = () => {
     const audio = (document.getElementById("bg-audio") ||
@@ -49,10 +49,9 @@ function WeddingContent() {
     startBackgroundMusic();
 
     if (useVideoEnvelope) {
-      const vid = document.getElementById("envelope-video") as HTMLVideoElement | null;
-      if (vid) {
-        vid.play().catch(() => setIntroStage("names"));
-      }
+      setTimeout(() => {
+        setIntroStage("names");
+      }, 4500);
     } else {
       setTimeout(() => {
         setIntroStage("names");
@@ -113,22 +112,11 @@ function WeddingContent() {
             onClick={handleStartEnvelope}
             className="fixed inset-0 z-[80] flex cursor-pointer items-center justify-center overflow-hidden bg-[#FAF7EE]"
           >
-           {useVideoEnvelope ? (
+            {useVideoEnvelope ? (
               <>
-                <video
-                  id="envelope-video"
-                  src="/envelope.mp4"
-                  poster="/envelope-poster.jpg"
-                  playsInline
-                  webkit-playsinline="true"
-                  x5-playsinline="true"
-                  x5-video-player-type="h5"
-                  controls={false}
-                  disablePictureInPicture
-                  muted
-                  preload="auto"
-                  onEnded={() => setIntroStage("names")}
-                  onError={() => setIntroStage("names")}
+                <img
+                  src={isEnvelopeOpening ? "/envelope-open.webp" : "/envelope-poster.jpg"}
+                  alt="Wedding Envelope"
                   className="pointer-events-none h-full w-full object-cover"
                 />
                 {!isEnvelopeOpening && (
