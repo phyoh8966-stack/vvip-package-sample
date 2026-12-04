@@ -28,7 +28,7 @@ function WeddingContent() {
   const [isEnvelopeOpening, setIsEnvelopeOpening] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
-  const useVideoEnvelope = true;
+  const useVideoEnvelope = false;
 
   const startBackgroundMusic = () => {
     const audio = (document.getElementById("bg-audio") ||
