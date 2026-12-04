@@ -113,16 +113,23 @@ function WeddingContent() {
             onClick={handleStartEnvelope}
             className="fixed inset-0 z-[80] flex cursor-pointer items-center justify-center overflow-hidden bg-[#FAF7EE]"
           >
-            {useVideoEnvelope ? (
+           {useVideoEnvelope ? (
               <>
                 <video
                   id="envelope-video"
                   src="/envelope.mp4"
+                  poster="/envelope-poster.jpg"
                   playsInline
+                  webkit-playsinline="true"
+                  x5-playsinline="true"
+                  x5-video-player-type="h5"
+                  controls={false}
+                  disablePictureInPicture
                   muted
                   preload="auto"
                   onEnded={() => setIntroStage("names")}
-                  className="h-full w-full object-cover"
+                  onError={() => setIntroStage("names")}
+                  className="pointer-events-none h-full w-full object-cover"
                 />
                 {!isEnvelopeOpening && (
                   <div className="absolute bottom-16 z-10 flex flex-col items-center gap-2">
