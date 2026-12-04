@@ -114,8 +114,11 @@ function WeddingContent() {
           >
             {useVideoEnvelope ? (
               <>
+               {useVideoEnvelope ? (
+              <>
                 <img
-                  src={isEnvelopeOpening ? "/envelope-open.webp" : "/envelope-poster.jpg"}
+                  key={isEnvelopeOpening ? "opening" : "idle"}
+                  src="/envelope-open.webp"
                   alt="Wedding Envelope"
                   className="pointer-events-none h-full w-full object-cover"
                 />
