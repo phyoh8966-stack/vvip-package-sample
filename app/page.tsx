@@ -9,24 +9,31 @@ import Venue from "@/components/Venue";
 import WeddingGift from "@/components/WeddingGift";
 import Gallery from "@/components/Gallery";
 import LoveNote from "@/components/LoveNote";
+import BlessingMessage from "@/components/BlessingMessage";
 import MusicPlayer from "@/components/MusicPlayer";
 import RSVP from "@/components/RSVP";
-import { Phone } from "lucide-react";
+import { Phone, Palette } from "lucide-react";
 import ContactUs from "@/components/ContactUs";
 import GoldParticles from "@/components/GoldParticles";
 import {
   LanguageProvider,
   LanguageToggleButton,
-  useLanguage,
 } from "@/components/LanguageContext";
 
 type IntroStage = "envelope" | "names" | "save-the-date" | "main";
+type ThemeType = "royal-gold" | "rose-quartz" | "emerald-sage";
+
+const THEMES: { id: ThemeType; label: string; color: string }[] = [
+  { id: "royal-gold", label: "Royal Gold", color: "#C59B27" },
+  { id: "rose-quartz", label: "Rose Quartz", color: "#C76D7E" },
+  { id: "emerald-sage", label: "Emerald Sage", color: "#3B7A57" },
+];
 
 function WeddingContent() {
-  const { lang } = useLanguage();
   const [introStage, setIntroStage] = useState<IntroStage>("envelope");
   const [isEnvelopeOpening, setIsEnvelopeOpening] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [theme, setTheme] = useState<ThemeType>("royal-gold");
 
   const startBackgroundMusic = () => {
     const audio = (document.getElementById("bg-audio") ||
@@ -78,14 +85,34 @@ function WeddingContent() {
 
   return (
     <main
-      data-theme="royal-gold"
-      className="min-h-screen bg-[var(--theme-page)] text-[var(--theme-ink)] selection:bg-amber-100"
+      data-theme={theme}
+      className="min-h-screen bg-[var(--theme-page)] text-[var(--theme-ink)] transition-colors duration-500 selection:bg-amber-100"
     >
-      {/* VVIP Floating Gold Particles & Language Toggle */}
+      {/* VVIP Floating Gold Particles, Theme Switcher (3 Themes) & Language Toggle */}
       {introStage === "main" && (
         <>
           <GoldParticles />
           <LanguageToggleButton />
+
+          {/* Floating 3-Theme Switcher Pill */}
+          <div className="fixed top-4 left-4 z-50 flex items-center gap-2 rounded-full border border-stone-200/80 bg-white/85 px-3 py-1.5 shadow-md backdrop-blur-md">
+            <Palette className="h-3.5 w-3.5 text-stone-500" />
+            {THEMES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setTheme(item.id)}
+                title={item.label}
+                aria-label={item.label}
+                style={{ backgroundColor: item.color }}
+                className={`h-5 w-5 rounded-full transition-transform duration-200 ${
+                  theme === item.id
+                    ? "scale-115 ring-2 ring-stone-700 ring-offset-2"
+                    : "opacity-75 hover:scale-105 hover:opacity-100"
+                }`}
+              />
+            ))}
+          </div>
         </>
       )}
 
@@ -282,6 +309,7 @@ function WeddingContent() {
                 <WeddingGift />
                 <Gallery />
                 <RSVP />
+                <BlessingMessage />
                 <LoveNote />
                 <ContactUs />
 
