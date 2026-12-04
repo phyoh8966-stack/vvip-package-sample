@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Hero from "@/components/Hero";
 import InvitationCard from "@/components/InvitationCard";
@@ -32,8 +32,10 @@ const THEMES: { id: ThemeType; label: string; color: string }[] = [
 function WeddingContent() {
   const [introStage, setIntroStage] = useState<IntroStage>("envelope");
   const [isEnvelopeOpening, setIsEnvelopeOpening] = useState(false);
+  const [showMonogram, setShowMonogram] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
   const [theme, setTheme] = useState<ThemeType>("royal-gold");
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const startBackgroundMusic = () => {
     const audio = (document.getElementById("bg-audio") ||
@@ -53,9 +55,18 @@ function WeddingContent() {
     setIsEnvelopeOpening(true);
     startBackgroundMusic();
 
+    // 2.5 စက္ကန့် (2500ms) ပြည့်တာနဲ့ S & A ပျောက်သွားမယ်
     setTimeout(() => {
+      setShowMonogram(false);
+    }, 2500);
+
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {
+        setIntroStage("names");
+      });
+    } else {
       setIntroStage("names");
-    }, 6500);
+    }
   };
 
   useEffect(() => {
@@ -127,114 +138,59 @@ function WeddingContent() {
           <motion.div
             key="intro-envelope"
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.1 }}
+            transition={{ duration: 1.0 }}
             onClick={handleStartEnvelope}
-            style={{ perspective: 1200 }}
             className="fixed inset-0 z-[80] flex cursor-pointer items-center justify-center overflow-hidden bg-[#F5EFE2]"
           >
-            {/* 4-Flap 4.0s-4.5s Slow Opening Envelope */}
-            <div className="relative flex h-72 w-80 items-center justify-center rounded-xl border border-[#DFD2BC] bg-[#FAF6EC] shadow-2xl sm:h-80 sm:w-96">
-              {/* Inner Invitation Card */}
-              <motion.div
-                animate={
-                  isEnvelopeOpening
-                    ? { scale: 1.03, opacity: 1 }
-                    : { scale: 0.96, opacity: 0.95 }
-                }
-                transition={{ duration: 4.2, ease: "easeOut" }}
-                className="absolute inset-4 flex flex-col items-center justify-center rounded-lg border border-amber-300/70 bg-white p-5 text-center shadow-sm"
-              >
-                <p className="text-[10px] uppercase tracking-[0.28em] text-[#9A8468]">
-                  WEDDING INVITATION
-                </p>
-                <p className="mt-3 font-serif text-xl italic text-[#3B2F2F]">
-                  Shin Thant &amp; Aye Myat
-                </p>
-                <div className="my-3 h-px w-10 bg-amber-300/70" />
-                <p className="text-[10px] uppercase tracking-[0.25em] text-[#7A6855]">
-                  DEC 7, 2026
-                </p>
-              </motion.div>
+            {/* Full Screen Envelope Opening Video */}
+            <video
+              ref={videoRef}
+              src="/envelope.mp4"
+              playsInline
+              muted
+              preload="auto"
+              onEnded={() => setIntroStage("names")}
+              onError={() => setIntroStage("names")}
+              className="absolute inset-0 z-0 h-full w-full object-cover"
+            />
 
-              {/* Left Flap */}
-              <motion.div
-                animate={
-                  isEnvelopeOpening
-                    ? { rotateY: -175, opacity: 0 }
-                    : { rotateY: 0, opacity: 1 }
-                }
-                transition={{ duration: 4.0, delay: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-                style={{
-                  transformOrigin: "left",
-                  clipPath: "polygon(0 0, 52% 50%, 0 100%)",
-                }}
-                className="pointer-events-none absolute inset-0 z-10 rounded-l-xl bg-[#EFE6D5] shadow-sm"
-              />
+            {/* Video ပေါ် အပေါ် 10% နေရာမှာ S & A (နှိပ်လိုက်တာနဲ့ ဖြည်းဖြည်းတက်ရင်း 2.5s မှာ ပျောက်မယ်) */}
+            <AnimatePresence>
+              {showMonogram && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={
+                    isEnvelopeOpening
+                      ? { opacity: [1, 1, 0], y: -16 }
+                      : { opacity: 1, y: 0 }
+                  }
+                  exit={{ opacity: 0 }}
+                  transition={
+                    isEnvelopeOpening
+                      ? { duration: 2.5, times: [0, 0.4, 1], ease: "linear" }
+                      : { duration: 0.9, ease: "easeOut" }
+                  }
+                  className="pointer-events-none absolute inset-x-0 top-[10%] z-10 flex flex-col items-center justify-center text-center"
+                >
+                  <span className="font-display italic text-5xl font-normal tracking-[0.18em] text-[#FFFDF7] drop-shadow-[0_3px_12px_rgba(43,33,30,0.65)] sm:text-6xl">
+                    S{" "}
+                    <span className="text-3xl text-[#F5DF9B] sm:text-4xl">
+                      &amp;
+                    </span>{" "}
+                    A
+                  </span>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-              {/* Right Flap */}
-              <motion.div
-                animate={
-                  isEnvelopeOpening
-                    ? { rotateY: 175, opacity: 0 }
-                    : { rotateY: 0, opacity: 1 }
-                }
-                transition={{ duration: 4.0, delay: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-                style={{
-                  transformOrigin: "right",
-                  clipPath: "polygon(100% 0, 48% 50%, 100% 100%)",
-                }}
-                className="pointer-events-none absolute inset-0 z-10 rounded-r-xl bg-[#EAE0CC] shadow-sm"
-              />
-
-              {/* Bottom Flap */}
-              <motion.div
-                animate={
-                  isEnvelopeOpening
-                    ? { rotateX: -175, opacity: 0 }
-                    : { rotateX: 0, opacity: 1 }
-                }
-                transition={{ duration: 4.3, delay: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-                style={{
-                  transformOrigin: "bottom",
-                  clipPath: "polygon(0 100%, 50% 48%, 100% 100%)",
-                }}
-                className="pointer-events-none absolute inset-0 z-20 rounded-b-xl bg-[#F4ECDC] shadow-inner"
-              />
-
-              {/* Top Flap */}
-              <motion.div
-                animate={
-                  isEnvelopeOpening
-                    ? { rotateX: 175, opacity: 0 }
-                    : { rotateX: 0, opacity: 1 }
-                }
-                transition={{ duration: 4.5, delay: 0.85, ease: [0.25, 0.1, 0.25, 1] }}
-                style={{
-                  transformOrigin: "top",
-                  clipPath: "polygon(0 0, 100% 0, 50% 54%)",
-                }}
-                className="pointer-events-none absolute inset-0 z-20 rounded-t-xl bg-gradient-to-b from-[#E5D7BE] to-[#EFE5D1] shadow-md"
-              />
-
-              {/* Gold Wax Seal Button */}
-              <motion.div
-                animate={
-                  isEnvelopeOpening
-                    ? { scale: 0.5, opacity: 0 }
-                    : { scale: [1, 1.06, 1], opacity: 1 }
-                }
-                transition={
-                  isEnvelopeOpening
-                    ? { duration: 1.5, ease: "easeOut" }
-                    : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
-                }
-                className="relative z-30 flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#E6C77A] bg-gradient-to-br from-[#D4AF37] via-[#C59B27] to-[#9E7816] text-white shadow-lg"
-              >
-                <span className="font-serif text-sm font-semibold tracking-widest text-[#FFF8E7]">
-                  S&amp;A
+            {/* မနှိပ်ရသေးခင် အောက်ခြေခလုတ် */}
+            {!isEnvelopeOpening && (
+              <div className="pointer-events-none absolute inset-x-0 bottom-14 z-10 flex justify-center">
+                <span className="rounded-full border border-[#D8CBB8] bg-[#FAF7EE]/90 px-6 py-2.5 text-[11px] font-medium uppercase tracking-[0.25em] text-[#5C4D3C] shadow-md backdrop-blur-xs">
+                  ဖိတ်စာဖွင့်ရန် နှိပ်ပါ
                 </span>
-              </motion.div>
-            </div>
+              </div>
+            )}
           </motion.div>
         )}
 
@@ -310,8 +266,8 @@ function WeddingContent() {
                 <Gallery />
                 <RSVP />
                 <BlessingMessage />
-                <LoveNote />
                 <ContactUs />
+                <LoveNote />
 
                 <footer className="border-t border-[var(--theme-border)]/60 bg-[var(--theme-soft)] py-12 text-center">
                   <p className="font-serif text-sm italic tracking-widest text-[var(--theme-muted)]">

@@ -71,17 +71,39 @@ export default function RSVP() {
     <section id="rsvp" className="bg-[var(--theme-soft)] px-5 py-24 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-2xl">
         <div className="text-center">
-          <p className="section-kicker">
+          <p
+            className={
+              lang === "mm"
+                ? "text-xs font-medium tracking-normal text-[var(--theme-accent-strong)]"
+                : "section-kicker"
+            }
+          >
             {lang === "mm"
               ? "လူကြီးမင်းအတွက် နေရာလေး စီစဉ်ထားပါသည်"
               : "A SEAT HAS BEEN RESERVED FOR YOU"}
           </p>
-          <h2 className="font-display mt-4 text-4xl font-light sm:text-5xl">
-            {lang === "mm"
-              ? "မင်္ဂလာပွဲသို့ ကြွရောက်ချီးမြှင့်ပါမည်လား?"
-              : "Will You Join Our Celebration?"}
+          <h2
+            className={`font-display mt-3 font-light ${
+              lang === "mm"
+                ? "text-3xl leading-[1.65] sm:text-5xl sm:leading-[1.5]"
+                : "text-4xl sm:text-5xl"
+            }`}
+          >
+            {lang === "mm" ? (
+              <>
+                မင်္ဂလာပွဲသို့
+                <br />
+                ကြွရောက်ချီးမြှင့်ပါမည်လား?
+              </>
+            ) : (
+              "Will You Join Our Celebration?"
+            )}
           </h2>
-          <p className="mt-4 text-sm leading-7 text-stone-500">
+          <p
+            className={`mt-4 text-sm text-stone-500 ${
+              lang === "mm" ? "leading-8" : "leading-7"
+            }`}
+          >
             {lang === "mm"
               ? "၂၀၂၆ ခုနှစ်၊ နိုဝင်ဘာလ (၃၀) ရက်နေ့ နောက်ဆုံးထား၍ အကြောင်းပြန်ကြားပေးပါရန် မေတ္တာရပ်ခံအပ်ပါသည်။ လူကြီးမင်းတို့ ကြွရောက်ချီးမြှင့်ခြင်းသည် ကျွန်ုပ်တို့အတွက် အထူးဂုဏ်ယူဝမ်းမြောက်စရာ ဖြစ်ပါသည်။"
               : "Kindly respond by November 30, 2026. Your presence and blessings on our special day would be our greatest honor."}
@@ -89,7 +111,7 @@ export default function RSVP() {
         </div>
 
         <form onSubmit={handleSubmit} className="mt-10 space-y-5 bg-[var(--theme-surface)] p-6 sm:p-9">
-          <label className="block text-xs text-stone-600">
+          <label className="block text-xs leading-relaxed text-stone-600">
             {lang === "mm" ? "လူကြီးမင်း၏ အမည်အပြည့်အစုံ *" : "Your Full Name *"}
             <input
               required
@@ -102,13 +124,13 @@ export default function RSVP() {
           </label>
 
           <fieldset>
-            <legend className="mb-3 text-xs text-stone-600">
+            <legend className="mb-3 text-xs leading-relaxed text-stone-600">
               {lang === "mm"
                 ? "မင်္ဂလာပွဲသို့ တက်ရောက်နိုင်ခြင်း ရှိ/မရှိ? *"
                 : "Will you be attending? *"}
             </legend>
             <div className="flex flex-wrap gap-3">
-              <label className="flex cursor-pointer items-center gap-2 rounded-full border border-stone-200 px-4 py-2.5 text-xs has-[:checked]:border-[var(--theme-accent)] has-[:checked]:bg-[var(--theme-soft)]">
+              <label className="flex cursor-pointer items-center gap-2 rounded-full border border-stone-200 px-4 py-2.5 text-xs leading-relaxed has-[:checked]:border-[var(--theme-accent)] has-[:checked]:bg-[var(--theme-soft)]">
                 <input
                   required
                   type="radio"
@@ -118,7 +140,7 @@ export default function RSVP() {
                 />{" "}
                 {lang === "mm" ? "ဝမ်းမြောက်စွာ တက်ရောက်ပါမည်" : "Joyfully accepts"}
               </label>
-              <label className="flex cursor-pointer items-center gap-2 rounded-full border border-stone-200 px-4 py-2.5 text-xs has-[:checked]:border-[var(--theme-accent)] has-[:checked]:bg-[var(--theme-soft)]">
+              <label className="flex cursor-pointer items-center gap-2 rounded-full border border-stone-200 px-4 py-2.5 text-xs leading-relaxed has-[:checked]:border-[var(--theme-accent)] has-[:checked]:bg-[var(--theme-soft)]">
                 <input
                   required
                   type="radio"
@@ -133,7 +155,7 @@ export default function RSVP() {
             </div>
           </fieldset>
 
-          <label className="block text-xs text-stone-600">
+          <label className="block text-xs leading-relaxed text-stone-600">
             {lang === "mm" ? "တက်ရောက်မည့် လူဦးရေ" : "Number of Guests"}
             <select
               name="guests"
@@ -150,7 +172,7 @@ export default function RSVP() {
             </select>
           </label>
 
-          <label className="block text-xs text-stone-600">
+          <label className="block text-xs leading-relaxed text-stone-600">
             {lang === "mm" ? "ဆက်သွယ်ရန် ဖုန်းနံပါတ်" : "Contact Phone Number"}
             <input
               name="phone"
@@ -166,7 +188,7 @@ export default function RSVP() {
             />
           </label>
 
-          <label className="block text-xs text-stone-600">
+          <label className="block text-xs leading-relaxed text-stone-600">
             {lang === "mm"
               ? "မင်္ဂလာမောင်နှံအတွက် ဆုမွန်ကောင်းစကား"
               : "Wedding Wishes for the Couple"}{" "}
@@ -179,7 +201,7 @@ export default function RSVP() {
               name="wish"
               rows={3}
               maxLength={500}
-              className="mt-2 w-full resize-y border-b border-stone-300 bg-transparent px-0 py-3 text-sm outline-none focus:border-[var(--theme-accent)]"
+              className="mt-2 w-full resize-y border-b border-stone-300 bg-transparent px-0 py-3 text-sm leading-relaxed outline-none focus:border-[var(--theme-accent)]"
               placeholder={
                 lang === "mm"
                   ? "ကြည်နူးဖွယ် ဆုမွန်ကောင်းစကားလေး ရေးသားပေးပါ..."
@@ -189,14 +211,14 @@ export default function RSVP() {
           </label>
 
           {hasError && (
-            <p role="alert" className="text-sm text-red-700">
+            <p role="alert" className="text-sm leading-relaxed text-red-700">
               {lang === "mm"
                 ? "လူကြီးမင်း၏ အကြောင်းပြန်ကြားချက်ကို ပေးပို့၍မရပါ။ အင်တာနက်လိုင်း စစ်ဆေးပြီး ထပ်မံကြိုးစားကြည့်ပါ။"
                 : "Unable to send your RSVP. Please check your internet connection and try again."}
             </p>
           )}
           {submitted && (
-            <p role="status" className="text-sm text-[var(--theme-accent-strong)]">
+            <p role="status" className="text-sm leading-relaxed text-[var(--theme-accent-strong)]">
               {lang === "mm"
                 ? "ကျေးဇူးတင်ပါသည်! လူကြီးမင်း၏ အကြောင်းပြန်ကြားချက်နှင့် ဆုမွန်ကောင်းစကားကို မင်္ဂလာမောင်နှံထံ ပေးပို့ပြီးပါပြီ။"
                 : "Thank you! Your RSVP and warm wishes have been sent to the couple."}
@@ -206,7 +228,7 @@ export default function RSVP() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--theme-accent-strong)] px-6 py-3 text-xs font-medium tracking-wide text-white transition hover:bg-[var(--theme-accent)] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--theme-accent-strong)] px-6 py-3 text-xs font-medium tracking-normal text-white transition hover:bg-[var(--theme-accent)] disabled:opacity-50"
           >
             {submitting
               ? lang === "mm"
